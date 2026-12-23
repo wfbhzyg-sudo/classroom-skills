@@ -2,9 +2,9 @@
 
 **10 个中文 Codex 技能，给老师和教学产品开发者。** 从一张供需图、一份试卷或一次订正开始，把课堂里的判断过程写成可重复使用的工作方法。
 
-![互动课件示例。价格上限设为 20 元时，每天需求 60 件、供给 30 件，短缺 30 件。](docs/slides.png)
+![互动课件示例。价格上限设为 20 元时，每天需求 60 件、供给 30 件，短缺 30 件。](https://github.com/wfbhzyg-sudo/classroom-skills/releases/download/v1.0.0/slides.png)
 
-**先试效果**　下载本仓库的 ZIP，解压后双击 [demo.html](demo.html)。无需账号或联网，可拖动价格线、隐藏读数、核对成绩和检查换序题。上图与下方两张图均截自这个演示，数据和题目均为虚构。
+**先试效果**　[下载完整技能包 ZIP](https://github.com/wfbhzyg-sudo/classroom-skills/releases/download/v1.0.0/classroom-skills-v1.0.0.zip)，解压后双击 [demo.html](demo.html)。无需账号或联网，可拖动价格线、隐藏读数、核对成绩和检查换序题。上图与下方两张图均截自这个演示，数据和题目均为虚构。
 
 ## 三分钟上手
 
@@ -35,7 +35,7 @@
 
 ### 分数一样，备注也一样吗？
 
-![核分示例。四条虚构记录里，有一条分数没变但备注发生了变化。](docs/gradebook.png)
+![核分示例。四条虚构记录里，有一条分数没变但备注发生了变化。](https://github.com/wfbhzyg-sudo/classroom-skills/releases/download/v1.0.0/gradebook.png)
 
 > 请用 $classroom-gradebook 只读比较变更计划与前后快照。区分空白和零，单列未经计划的分数或备注变化。
 
@@ -43,7 +43,7 @@
 
 ### 题干相同，正确选项的字母会变
 
-![题库复核示例。第二份试卷交换了前两个选项，答案应由 B 改为 A。](docs/questions.png)
+![题库复核示例。第二份试卷交换了前两个选项，答案应由 B 改为 A。](https://github.com/wfbhzyg-sudo/classroom-skills/releases/download/v1.0.0/questions.png)
 
 > 请用 $classroom-questions 对照两卷，保留原题号和原答案，按选项内容独立验算。对有分歧的题先给出证据，再用 $classroom-assessments 从其余可用题中组一份草稿。
 
