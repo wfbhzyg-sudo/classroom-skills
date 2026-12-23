@@ -1,5 +1,6 @@
 ---
 name: classroom-access
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或核查教师开课、账号复用、选课入班、跨学科权限、测试身份隔离、课程包开放和撤销。重点是哪个角色可以看到或操作哪些资源。"
 ---
 

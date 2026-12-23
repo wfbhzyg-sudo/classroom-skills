@@ -1,5 +1,6 @@
 ---
 name: classroom-ui
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或评审教学产品的界面，处理按钮取舍、工具栏、题目布局、内容层级、响应式适配与布局跳动。涉及返回路径或多端状态时可配合 classroom-interaction。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: classroom-projection
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或排查课堂投屏、教师手机遥控、缩略图选页、全班同步、随堂练切回、课堂讲评和掉线重连。课件讲授内容用 classroom-slides。"
 ---
 

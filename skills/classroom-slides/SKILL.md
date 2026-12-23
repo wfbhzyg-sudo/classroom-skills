@@ -1,5 +1,6 @@
 ---
 name: classroom-slides
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或制作课堂互动 PPT、逐步板书、可操纵图表、随堂检查题和互动 HTML 课件，或将旧 PPT 整理为复习放映版。单独处理遥控同步用 classroom-projection。"
 ---
 

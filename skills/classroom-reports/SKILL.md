@@ -1,5 +1,6 @@
 ---
 name: classroom-reports
+license: "Classroom Skills Noncommercial License 1.0"
 description: "学情统计、题目诊断、班级正确率、首答去重、个人学习报告、班主任与家长反馈。用于解释学习证据与教学行动，学校登分另行处理。"
 ---
 

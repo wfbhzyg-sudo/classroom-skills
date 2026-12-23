@@ -1,5 +1,6 @@
 ---
 name: classroom-interaction
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或修复教学产品中的操作流程、导航回退、草稿、局部缩放、手势、动效、焦点、撤销与异步冲突。只改视觉排版时用 classroom-ui。"
 ---
 

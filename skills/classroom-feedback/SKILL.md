@@ -1,5 +1,6 @@
 ---
 name: classroom-feedback
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计或执行 FRQ 批阅、错题订正验收、退回重交、教师反馈与逐题恢复分核对。学校成绩册另用 classroom-gradebook。"
 ---
 

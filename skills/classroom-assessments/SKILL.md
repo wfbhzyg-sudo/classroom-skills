@@ -1,5 +1,6 @@
 ---
 name: classroom-assessments
+license: "Classroom Skills Noncommercial License 1.0"
 description: "已有题库选题、跨单元组卷、作业包、教师布置模考、学生自主练习、闭卷、限时、延期与补考设计及验证。原卷入库另用 classroom-questions。"
 ---
 

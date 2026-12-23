@@ -1,5 +1,6 @@
 ---
 name: classroom-questions
+license: "Classroom Skills Noncommercial License 1.0"
 description: "处理 AP、CIE 等题库导入、原卷切题、答案和评分页绑定、CED 映射、重复题合并、旧题勘误、增量入库与验收。已有题库选题布置用 classroom-assessments。"
 ---
 

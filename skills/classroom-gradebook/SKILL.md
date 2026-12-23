@@ -1,5 +1,6 @@
 ---
 name: classroom-gradebook
+license: "Classroom Skills Noncommercial License 1.0"
 description: "设计、核对或实现向学校成绩册登分、补登、GPA 同步、到期记零、补分与合成分。用于判定学校哪一格该是多少，区别于题内评分和订正审核。"
 ---
 
