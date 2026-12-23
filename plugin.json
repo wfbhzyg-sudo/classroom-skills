@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "classroom-skills",
+  "version": "1.2.0",
+  "description": "十个中文教学技能，覆盖课堂设计、题库、批阅核分和教学产品设计。仅限非商业使用。",
+  "author": { "name": "Classroom Skills" },
+  "license": "LicenseRef-Classroom-Skills-NC-1.0",
+  "homepage": "https://github.com/wfbhzyg-sudo/classroom-skills",
+  "repository": "https://github.com/wfbhzyg-sudo/classroom-skills",
+  "keywords": ["education", "teaching", "assessment", "课件", "题库", "学情"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Classroom Skills",
+        "shortDescription": "从备课、出题到批阅核分的 10 个中文教学技能",
+        "longDescription": "为教师和教学产品开发者设计。可制作互动课件、设计投屏流程、整理题库、组卷、批阅订正、核对成绩、分析学情、梳理权限或优化界面和交互。附虚构数据演示与可选的本地核对工具。仅限非商业使用。",
+        "developerName": "Classroom Skills",
+        "category": "Education",
+        "websiteURL": "https://github.com/wfbhzyg-sudo/classroom-skills",
+        "defaultPrompt": [
+          "设计一节价格上限互动课，先预测再揭示图表。",
+          "用虚构材料示范如何检查两份试卷的选项换序。",
+          "用四条虚构记录解释首答和最新作答正确率的区别。"
+        ],
+        "brandColor": "#157255",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

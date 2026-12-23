@@ -125,7 +125,7 @@ footer a{color:var(--green)}
 <div class="sample" aria-live="polite"><b>最近一次操作</b><p id="lastAction"></p></div><button class="outline" id="restoreRequests">恢复两人申请</button></div>
 <div class="aside"><h2>教师待讲清单</h2><div class="metrics"><div>待讲题数<strong id="numQ"></strong></div><div>申请人数<strong class="green" id="numS"></strong></div></div>
 <div class="callout"><b id="queueTitle"></b><div class="chips" id="queue"></div><p id="queueNote"></p></div></div></div></section>
-<section hidden><div class="intro"><div class="kicker">CLASSROOM　/　SKILL LIBRARY</div><h1>10 个教学技能</h1><p>展开查看示例。将指令复制给已安装对应技能的助手。</p></div><div id="catalog"></div></section></main>
+<section hidden><div class="intro"><div class="kicker">CLASSROOM　/　SKILL LIBRARY</div><h1>10 个教学技能</h1><p>选择安装方式，展开技能，复制适用的指令。</p><div class="choices" id="mode" style="margin-top:16px"><button>Codex 插件</button><button>单独安装</button></div></div><div id="catalog"></div></section></main>
 <footer><code id="command"></code><span>虚构示例　·　<a href="LICENSE">仅限非商业使用</a></span></footer>
 <script>
 const items=[
@@ -191,13 +191,13 @@ const items=[
   }
 ], $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)]
 const tabs=['slides','gradebook','questions','projection','assessments','feedback','reports','access','ui','interaction','skills']
-let current=0,last=0
+let current=0,last=0,namespace='classroom-skills:'
 function show(i){
  all('section').forEach((s,j)=>s.hidden=i!==j)
  current=i
  if(i<10) last=i
  $('picker').value=String(i)
- $('command').textContent=i<10?'$classroom-'+tabs[i]:'Classroom Skills'
+ $('command').textContent=i<10?'$'+namespace+'classroom-'+tabs[i]:'Classroom Skills'
  $('library').textContent=i===10?'返回示例':'技能目录'
  $('previous').disabled=i===0
  $('following').disabled=i>=9
@@ -262,14 +262,19 @@ $('reason').innerHTML=reveal?'<b>B 卷需要复核</b><p>4 × 3 = 12。A 卷选 
 $('reveal').textContent=reveal?'隐藏验算':'显示验算'
 }
 $('reveal').onclick=()=>{reveal=!reveal;check()};check()
-for(const a of items){
+function refreshSkills() {
+ const expanded=all('#catalog details').map(d=>d.open)
+ $('catalog').replaceChildren()
+ for(const [idx,a] of items.entries()){
 const el=document.createElement('details')
-el.innerHTML='<summary>'+a.title+' <code>$'+a.name+'</code></summary><p>'+a.summary+'。</p><p>请用 $'+a.name+'，'+a.example+'</p>'
+el.innerHTML='<summary>'+a.title+' <code>$'+namespace+a.name+'</code></summary><p>'+a.summary+'。</p><p>请用 $'+namespace+a.name+'，'+a.example+'</p>'
 const link=document.createElement('a')
  link.href='#'+a.name.slice(10)
  link.textContent='打开示例 →'
  el.append(link)
+ el.open=!!expanded[idx]
  $('catalog').append(el)
+ }
 }
 function choices(id,start,change){
  const bs=all('#'+id+' button')
@@ -277,6 +282,11 @@ function choices(id,start,change){
  bs.forEach((b,i)=>b.onclick=()=>select(i))
  select(start)
 }
+choices('mode',0,i=>{
+ namespace=i?'':'classroom-skills:'
+ refreshSkills()
+ $('command').textContent=current<10?'$'+namespace+'classroom-'+tabs[current]:'Classroom Skills'
+})
 const deck=[
  ['第 1 页 · 第 1 步','价格上限为 20 元','如果均衡价是 30 元，限价会产生什么影响？'],
  ['第 1 页 · 第 2 步','价格上限为 20 元','需求 60 件，供给 30 件。每天短缺 30 件。'],
