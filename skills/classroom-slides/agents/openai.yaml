@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 互动 PPT"
+  short_description: "把教学难点拆成预测、演示和检验，设计可回退的互动课件"
+  default_prompt: "请用 $classroom-slides，把价格上限做成一段互动课件，让学生先预测短缺，再拖动上限并解释读数。"

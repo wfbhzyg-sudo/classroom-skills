@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 学情与报告"
+  short_description: "明确首答、订正和得分率口径，让班级数据能追到具体学习建议"
+  default_prompt: "请用 $classroom-reports，解释为什么班级讲评正确率和题库首答不同，用同一组匿名记录演算并给出复习建议。"

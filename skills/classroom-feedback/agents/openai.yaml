@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 批阅与订正"
+  short_description: "逐题核对评分依据，区分退回、待核和通过，保留原始作答证据"
+  default_prompt: "请用 $classroom-feedback，只读复核这批订正，按题列出证据和下一步，给可退回的题写一句具体反馈。"

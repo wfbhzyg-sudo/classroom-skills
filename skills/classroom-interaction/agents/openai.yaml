@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 交互设计"
+  short_description: "设计任务往返、撤销与失败恢复，验证触控、键盘和多端状态"
+  default_prompt: "请用 $classroom-interaction，设计学生申请讲解、撤销、刷新后再申请的流程，说明教师端人数如何变化。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 界面设计"
+  short_description: "安排按钮、工具栏和内容层级，核对手机平板桌面上的布局稳定性"
+  default_prompt: "请用 $classroom-ui，把教师题库的学科切换放进原工具栏，切换长短名称时保持下面的筛选栏不动。"

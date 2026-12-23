@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 登分与核分"
+  short_description: "核对学校成绩、缺交和补考规则，预演差异并逐格检查回执"
+  default_prompt: "请用 $classroom-gradebook，只读核对这批模考的学校登分，区分补考、缺交和豁免，列出差异与暂缓原因。"

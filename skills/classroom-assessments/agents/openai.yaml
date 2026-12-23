@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 组卷与模考"
+  short_description: "从已有题库组卷，设计发布范围、闭卷作答、补考与恢复流程"
+  default_prompt: "请用 $classroom-assessments，从两个单元组一份同卷模考草稿，核对重复题、可用题量、断网恢复和个人延期。"

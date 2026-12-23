@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Classroom Skills · 教学设计实验室</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#182923;--dim:#59685f;--blue:#284ec5;--red:#bf4629;--green:#157255;--line:#d9dcd2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main,header,footer{width:min(1160px,91%);margin:auto}
+header,nav,.logo,.row,footer,.steps{display:flex;align-items:center;gap:10px}header,.row,footer{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}.logo{font:700 24px Georgia,serif;letter-spacing:-.6px}.logo svg{width:38px}
+button{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:8px;min-height:42px;padding:8px 16px;font-weight:550}button:hover{background:#e5e8de}button:focus-visible,input:focus-visible{outline:3px solid #cf8426;outline-offset:3px}button[aria-pressed=true],.solid{color:white;background:var(--ink)}.solid:hover{background:#2b5142}nav{gap:4px;font-size:15px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,3.4vw,44px);letter-spacing:-1.3px;line-height:1.25;margin:11px 0 8px}h2{font-size:20px}p{color:var(--dim)}.kicker,code,small{font-family:ui-monospace,Menlo,monospace}.kicker{color:var(--green);font-weight:700;letter-spacing:1px;font-size:13px}.intro{padding:34px 0 25px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:1.8fr 1fr;overflow:hidden;box-shadow:0 5px 12px #2b362707}
+.panel{padding:25px 32px;min-width:0}.aside{background:#fcfcf9;border-left:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.graph{width:100%;display:block}.legend{display:flex;gap:20px;font-size:15px;color:var(--dim);flex-wrap:wrap}.legend b:before{content:"";display:inline-block;margin:0 7px 4px 0;width:19px;border-top:3px solid currentColor}.legend b:last-child:before{border-top-style:dashed}
+.blue{color:var(--blue)}.red{color:var(--red)}.green{color:var(--green)}.dim,small{color:var(--dim)}.price{font:600 38px Georgia,serif;color:var(--green)}.price span{font:500 16px sans-serif}input{width:100%;accent-color:var(--green);margin:0;cursor:pointer}input[type=range]{height:34px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.steps button,.outline{border:1px solid var(--line)}.steps button{padding:5px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metrics div{font-size:14px}.metrics strong{display:block;font:600 34px Georgia;margin-top:5px}
+.callout{padding:16px 18px;background:#e8f2e9;border-radius:11px;line-height:1.65}.callout p{margin-top:4px;color:#284b3f;font-size:15px}.foot{margin-top:auto;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer{padding:22px 0 28px;font-size:14px;color:var(--dim)}footer button{font-size:14px;padding:4px;color:var(--green)}
+[hidden]{display:none!important}table{width:100%;border-collapse:collapse;text-align:left;margin:22px 0}td,th{padding:17px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:14px;font-weight:500;color:var(--dim);background:#f4f5f1}td:first-child{font-family:monospace}tr.warn{background:#fff2e8}.reason{font-size:14px;color:var(--dim)}
+.pill{font-size:13px;background:#edf2fd;color:var(--blue);font-weight:600;padding:5px 9px;border-radius:7px}.warn .pill,.alert{background:#ffeadb;color:#a43d17}.alert p{color:#843517}
+.q{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px}.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}.qgrid span{padding:12px;background:#f5f6f3;border-radius:8px}.qgrid .yes{background:#e5f4e9;color:var(--green);font-weight:600}.qgrid .no{background:#ffeadb;color:#a43d17;font-weight:600}
+details{background:white;margin:8px 0;padding:16px 20px;border-radius:10px;border:1px solid var(--line)}summary{cursor:pointer;font-weight:600}code{font-size:14px;color:var(--green);overflow-wrap:anywhere}summary code{margin-left:10px}details p{margin-top:10px}
+@media(max-width:930px){.box{grid-template-columns:1.6fr 1fr}.aside,.panel{padding:20px;gap:14px}td,th{padding:12px 6px}.logo{font-size:21px}nav button{padding:7px 10px}.qgrid span{padding:9px}}
+@media(max-width:780px){header{align-items:flex-start;flex-direction:column;padding:18px 0 12px}nav{width:100%;justify-content:space-between;gap:2px}nav button{font-size:14px;padding:6px 9px}.box{display:block}.aside{border:0;border-top:1px solid var(--line)}.intro{padding:22px 0}.legend{gap:12px;font-size:13px}.panel,.aside{padding:16px}.price{font-size:30px}footer{flex-wrap:wrap}h1{letter-spacing:-.5px}td,th{font-size:14px;padding:14px 5px}.panel .row{flex-wrap:wrap}.qgrid span{font-size:14px;padding:8px}.q{padding:12px}.metrics{padding:12px 0}summary code{display:block;margin:6px 0 0 18px}.panel small{font-size:12px}}
+@media(max-width:410px){nav button{padding:5px;font-size:13px}td,th{font-size:12px;padding:12px 3px}.pill{font-size:12px;padding:4px}.qgrid span{padding:5px}.legend{font-size:12px}.legend b:before{width:13px;margin-right:4px}.panel{padding:13px}h2{font-size:18px}}
+</style></head><body>
+<header><div class="logo"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="#234cbd" d="M2 3L19 8V34L2 28Z"/><path fill="#16755a" d="M21 8L38 3V28L21 34Z"/><path fill="#f5b543" d="M12 0H28L20 6Z"/></svg>Classroom Skills</div>
+<nav aria-label="教学示例"><button>互动课件</button><button>登分核对</button><button>题库复核</button><button>技能目录</button></nav></header>
+<main>
+<section><div class="intro"><div class="kicker">01　/　ECONOMICS</div><h1>限价越低，短缺就越大吗？</h1><p>先预测，再移动价格上限。观察买家想买多少，卖家愿意卖多少。</p></div>
+<div class="box"><div class="panel"><div class="row"><div class="legend"><b class="blue">需求</b><b class="red">供给</b><b class="green">价格上限</b></div><small>件 / 天</small></div>
+<svg class="graph" id="plot" viewBox="0 0 620 360" role="img" aria-label="需求与供给在价格 30 元、数量 40 件处相交"></svg></div>
+<div class="aside"><div><div class="row"><h2><label for="cap">价格上限</label></h2><output class="price" id="price" for="cap"></output></div>
+<input id="cap" type="range" min="15" max="45" value="20" step="1">
+<div class="steps" id="presets"><button>20</button><button>25</button><button>30</button><button>40</button></div></div>
+<div class="metrics" aria-live="polite"><div>需求量<strong class="blue" id="d"></strong></div><div>供给量<strong class="red" id="s"></strong></div><div>短缺量<strong class="green" id="gap"></strong></div></div>
+<div class="callout"><b id="result"></b><p id="explain"></p></div>
+<div class="foot"><button class="outline" id="reset">复位</button><button class="solid" id="predict">隐藏读数</button></div></div></div></section>
+<section hidden><div class="intro"><div class="kicker">02　/　GRADEBOOK</div><h1>分数对上了，备注呢？</h1><p>仅计划把 A01 的空白改为 0。比较写入前后的独立快照，找出计划外变化。</p></div>
+<div class="box"><div class="panel"><div class="row"><h2>作业 01 · 逐格核对</h2><span class="pill">虚构数据</span></div>
+<table><thead><tr><th>编号</th><th>原值</th><th>目标</th><th>回读</th><th>核对结果</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="reason">空白代表没有分数。数字 0 是已记录的成绩。核对时保留原始精度。</p></div>
+<div class="aside"><h2>核对摘要</h2><div class="metrics"><div>检查格数<strong>4</strong></div><div>计划变更<strong class="green">1</strong></div><div>异常格数<strong class="red" id="issues"></strong></div></div>
+<div id="finding" class="callout" aria-live="polite"></div>
+<div class="foot"><button class="outline" id="restore">还原示例</button><button class="solid" id="compare">模拟备注一致</button></div></div></div></section>
+<section hidden><div class="intro"><div class="kicker">03　/　QUESTION BANK</div><h1>选项换了位置，答案还是 B 吗？</h1><p>同一道题有两个版本。保留原卷题号，按选项内容重新验算，再决定能否入库。</p></div>
+<div class="box"><div class="panel"><h2>每本笔记本 4 元，买 3 本共需多少元？</h2><div id="papers"></div></div>
+<div class="aside"><h2>题源核对</h2><div class="metrics"><div>原号映射<strong>2</strong></div><div>内容组<strong>1</strong></div><div>有序版本<strong>2</strong></div></div>
+<div class="callout alert" id="reason" aria-live="polite"></div><div class="foot"><button class="solid" id="reveal">隐藏验算</button></div></div></div></section>
+<section hidden><div class="intro"><div class="kicker">04　/　SKILL LIBRARY</div><h1>10 个教学技能</h1><p>展开查看示例。将指令复制给已安装对应技能的助手。</p></div><div id="catalog"></div></section></main>
+<footer><code id="command"></code><span>离线演示　·　全部为虚构示例</span></footer>
+<script>
+const items=[
+  {
+    "name": "classroom-ui",
+    "title": "界面设计",
+    "summary": "安排按钮、工具栏和内容层级，核对手机平板桌面上的布局稳定性",
+    "example": "把教师题库的学科切换放进原工具栏，切换长短名称时保持下面的筛选栏不动。"
+  },
+  {
+    "name": "classroom-interaction",
+    "title": "交互设计",
+    "summary": "设计任务往返、撤销与失败恢复，验证触控、键盘和多端状态",
+    "example": "设计学生申请讲解、撤销、刷新后再申请的流程，说明教师端人数如何变化。"
+  },
+  {
+    "name": "classroom-gradebook",
+    "title": "登分与核分",
+    "summary": "核对学校成绩、缺交和补考规则，预演差异并逐格检查回执",
+    "example": "只读核对这批模考的学校登分，区分补考、缺交和豁免，列出差异与暂缓原因。"
+  },
+  {
+    "name": "classroom-slides",
+    "title": "互动 PPT",
+    "summary": "把教学难点拆成预测、演示和检验，设计可回退的互动课件",
+    "example": "把价格上限做成一段互动课件，让学生先预测短缺，再拖动上限并解释读数。"
+  },
+  {
+    "name": "classroom-questions",
+    "title": "题库导入",
+    "summary": "从原卷和评分指南提取题目，核对图表、答案、去重与导入差异",
+    "example": "把这套原卷和评分指南整理成本地导入包，保留原题号，单列跨页图、双选和待审题。"
+  },
+  {
+    "name": "classroom-feedback",
+    "title": "批阅与订正",
+    "summary": "逐题核对评分依据，区分退回、待核和通过，保留原始作答证据",
+    "example": "只读复核这批订正，按题列出证据和下一步，给可退回的题写一句具体反馈。"
+  },
+  {
+    "name": "classroom-assessments",
+    "title": "组卷与模考",
+    "summary": "从已有题库组卷，设计发布范围、闭卷作答、补考与恢复流程",
+    "example": "从两个单元组一份同卷模考草稿，核对重复题、可用题量、断网恢复和个人延期。"
+  },
+  {
+    "name": "classroom-projection",
+    "title": "课堂投屏",
+    "summary": "设计教师遥控、大屏与学生端同步，检查私下预览和断线重连",
+    "example": "检查手机私下翻看缩略图时大屏是否保持原样，选页后让学生端同步并测试重连。"
+  },
+  {
+    "name": "classroom-reports",
+    "title": "学情与报告",
+    "summary": "明确首答、订正和得分率口径，让班级数据能追到具体学习建议",
+    "example": "解释为什么班级讲评正确率和题库首答不同，用同一组匿名记录演算并给出复习建议。"
+  },
+  {
+    "name": "classroom-access",
+    "title": "课程与权限",
+    "summary": "核对教师、课程、教学班和资料开放范围，隔离测试与正式身份",
+    "example": "核对新教师能否使用共享题库，分别验证本班、外班和测试学生的资料权限，先只读。"
+  }
+], $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)]
+const tabs=['slides','gradebook','questions','skills']
+function show(i){
+ all('section').forEach((s,j)=>s.hidden=i!==j)
+ all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('command').textContent=i<3?'$classroom-'+tabs[i]:'Classroom Skills'
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>{location.hash=tabs[i];show(i)})
+window.onhashchange=()=>show(Math.max(0,tabs.indexOf(location.hash.slice(1))))
+window.onhashchange()
+let masked=false
+const x=q=>58+q*6.4,y=p=>310-5.6*p
+const line=(a,b,c,d,color='#e3e7e1',w=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+const label=(a,b,str,color='#425750',size=15,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+str+'</text>'
+const dot=(a,b,c)=>'<circle cx="'+a+'" cy="'+b+'" r="6" stroke="white" stroke-width="2" fill="'+c+'"/>'
+function draw(){
+const cap=+$('cap').value,p=Math.min(30,cap),s=10+p,d=100-2*p,gap=d-s
+$('price').innerHTML=cap+' <span>元</span>'
+all('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===cap))
+for(const [key,v] of Object.entries({s,d,gap}))$(key).textContent=masked?'?':v
+$('predict').textContent=masked?'揭示读数':'隐藏读数'
+$('result').textContent=masked?'轮到你来判断':gap?'每天短缺 '+gap+' 件':'没有短缺'
+$('explain').textContent=masked?'实际成交价是多少？先读出两条曲线上的数量，再判断有没有短缺。':gap?'按 '+p+' 元成交，买家想买 '+d+' 件，卖家只愿供给 '+s+' 件。两者相差 '+gap+' 件。':cap===30?'上限恰好等于均衡价，供需量都为 40 件。':'上限高于均衡价。市场仍以 30 元成交，每天交易 40 件。'
+let a=''
+for(let i=0;i<=50;i+=10)a+=line(x(0),y(i),x(80),y(i))+label(39,y(i)+5,i)
+for(let i=0;i<=80;i+=10)a+=line(x(i),y(0),x(i),y(50))+label(x(i),334,i)
+a+=line(58,30,58,310,'#687770',1.3)+line(58,310,570,310,'#687770',1.3)+label(15,16,'价格 / 元','#465950',14,'start')+label(610,353,'数量','#465950',14,'end')
+a+=line(x(0),y(50),x(80),y(10),'#284ec5',3.5)+line(x(10),y(0),x(60),y(50),'#bf4629',3.5)
+a+=label(x(60)+14,36,'S','#bf4629',18)+label(x(80)+14,y(10)+5,'D','#284ec5',18)
+a+=line(58,y(cap),570,y(cap),'#157255',2.3,'8 5')
+if(!masked){
+ a+=dot(x(40),y(30),'#182923')
+ if(gap){
+ for(const [q,c] of [[d,'#284ec5'],[s,'#bf4629']])a+=line(x(q),y(p),x(q),310,c,1.3,'4 4')
+ a+=line(x(s),y(p),x(d),y(p),'#157255',5)+dot(x(s),y(p),'#bf4629')+dot(x(d),y(p),'#284ec5')
+ const cy=y(p)+33,cx=(x(s)+x(d))/2
+ a+='<rect x="'+(cx-45)+'" y="'+(cy-19)+'" width="90" height="30" rx="6" fill="#e3f2e8"/>'+label(cx,cy+2,'短缺 '+gap,'#135b44',16)
+ }
+ a+='<rect x="405" y="129" width="62" height="26" rx="5" fill="white"/>'+label(436,147,'均衡点','#182923',15)
+}
+$('plot').setAttribute('aria-label',masked?'需求、供给与价格上限图':'均衡价为 30 元，每天交易 40 件。当前上限 '+cap+' 元，短缺 '+gap+' 件。');$('plot').innerHTML=a
+}
+$('cap').oninput=draw
+all('#presets button').forEach(b=>b.onclick=()=>{$('cap').value=b.textContent;draw()})
+$('reset').onclick=()=>{$('cap').value=20;masked=false;draw()}
+$('predict').onclick=()=>{masked=!masked;draw()};draw()
+function audit(change){
+const rows=[['A01','空白','0','0.00','符合计划'],['A02','8.125','8.125','8.125',change?'备注变化':'保持原值'],['A03','空白','空白','空白','保持空白'],['A04','7.5','7.5','7.5','保持原值']]
+$('rows').innerHTML=rows.map(([id,b,p,a,msg])=>'<tr class="'+(change&&id==='A02'?'warn':'')+'"><td>'+id+'</td><td>'+b+'</td><td>'+p+'</td><td>'+a+'</td><td><span class="pill">'+msg+'</span></td></tr>').join('')
+$('issues').textContent=change?1:0
+$('finding').className='callout'+(change?' alert':'')
+$('finding').innerHTML=change?'<b>A02 · 备注被改动</b><p>分数仍是 8.125，备注却从「待复核」变成「已复核」。先核对变更来源，保留当前记录。</p>':'<b>四格均符合计划</b><p>A01 从空白变为零分。其余分数与全部备注保持原样。</p>'
+$('compare').disabled=!change
+}
+$('restore').onclick=()=>audit(true);$('compare').onclick=()=>audit(false);audit(true)
+let reveal=true
+function check(){
+$('papers').innerHTML=[[8,12,16,20],[12,8,16,20]].map((opts,i)=>'<div class="q"><div class="row"><b>'+('AB'[i])+' 卷 · 第 1 题</b><span class="pill '+(i&&reveal?'alert':'')+'">原键 B'+(reveal?(i?' · 待核':' · 一致'):'')+'</span></div><div class="qgrid">'+opts.map((n,j)=>'<span class="'+(reveal?(n===12?'yes':j===1?'no':''):'')+'">'+'ABCD'[j]+'　'+n+'</span>').join('')+'</div>').join('')
+$('reason').innerHTML=reveal?'<b>B 卷需要复核</b><p>4 × 3 = 12。A 卷选 B，B 卷应选 A。保留原键与两份选项顺序，暂缓发布 B 卷此题。</p>':'<b>先独立作答</b><p>算出金额，再分别查找每一卷中对应的字母。</p>'
+$('reveal').textContent=reveal?'隐藏验算':'显示验算'
+}
+$('reveal').onclick=()=>{reveal=!reveal;check()};check()
+for(const a of items){
+const el=document.createElement('details')
+el.innerHTML='<summary>'+a.title+' <code>$'+a.name+'</code></summary><p>'+a.summary+'。</p><p>请用 $'+a.name+'，'+a.example+'</p>'
+$('catalog').append(el)
+}
+</script></body></html>

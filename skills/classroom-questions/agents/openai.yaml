@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 题库导入"
+  short_description: "从原卷和评分指南提取题目，核对图表、答案、去重与导入差异"
+  default_prompt: "请用 $classroom-questions，把这套原卷和评分指南整理成本地导入包，保留原题号，单列跨页图、双选和待审题。"

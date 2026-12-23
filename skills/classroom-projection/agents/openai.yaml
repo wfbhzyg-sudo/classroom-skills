@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 课堂投屏"
+  short_description: "设计教师遥控、大屏与学生端同步，检查私下预览和断线重连"
+  default_prompt: "请用 $classroom-projection，检查手机私下翻看缩略图时大屏是否保持原样，选页后让学生端同步并测试重连。"

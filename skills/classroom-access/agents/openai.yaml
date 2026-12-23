@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classroom · 课程与权限"
+  short_description: "核对教师、课程、教学班和资料开放范围，隔离测试与正式身份"
+  default_prompt: "请用 $classroom-access，核对新教师能否使用共享题库，分别验证本班、外班和测试学生的资料权限，先只读。"
